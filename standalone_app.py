@@ -298,9 +298,7 @@ async def voices():
         for name in BUILTIN_VOICES
         if name not in local
     ]
-    items.extend(
-        {"voice_id": name, "source": "local_sample", "can_delete": True} for name in local
-    )
+    items.extend({"voice_id": name, "source": "local_sample", "can_delete": True} for name in local)
     return {"speakers": items, "count": len(items), "builtin": list(BUILTIN_VOICES)}
 
 
@@ -351,7 +349,9 @@ async def create_and_store_latents(request: Request):
         return JSONResponse(status_code=503, content={"error": "model not loaded"})
     reload_model_if_needed(language)
     get_voice_state(speaker_name)
-    print(f" [SUCCESS] Stored latents for '{speaker_name}' from {save_path.name} (replaced={replaced})")
+    print(
+        f" [SUCCESS] Stored latents for '{speaker_name}' from {save_path.name} (replaced={replaced})"
+    )
     return {
         "message": f"Latents created and stored for speaker '{speaker_name}' in language '{language}'",
         "speaker_name": speaker_name,

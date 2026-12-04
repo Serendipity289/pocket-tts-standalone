@@ -31,9 +31,7 @@ def wav_mtime(path: Path) -> float | None:
     return None
 
 
-def make_voice_cache_entry(
-    state, path: str | None, mtime: float | None, fallback: bool
-) -> dict:
+def make_voice_cache_entry(state, path: str | None, mtime: float | None, fallback: bool) -> dict:
     return {"state": state, "path": path, "mtime": mtime, "fallback": fallback}
 
 
